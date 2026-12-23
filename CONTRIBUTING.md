@@ -35,14 +35,7 @@ MAILGUN_DOMAIN=your-mailgun-domain
 
 ## Re-add the Initial Migration
 
-Start the database in a separate terminal window:
-
-```bash
-cd app/
-wasp db start
-```
-
-Run the migrations to generate the `package-lock.json` and `migrations` dir:
+Run the migrations to generate the `package-lock.json` and `migrations` dir. Wasp starts the database for you, so make sure Docker is running:
 
 ```bash
 cd app/
@@ -57,7 +50,6 @@ wasp db migrate-dev --name "init"
 Start the app:
 
 ```bash
-# Make sure the database is still running from the previous step.
 cd app/
 wasp dev
 ```
@@ -70,6 +62,8 @@ Bump the Wasp CLI version in both `render.yaml` build commands:
 -npm install -g --prefix "$HOME/.local" @wasp/cli@old
 +npm install -g --prefix "$HOME/.local" @wasp/cli@new
 ```
+
+Also update the Wasp CLI version listed in the "Initial Deployment" section of `README.md`.
 
 Check the latest [Render deployment guide](https://wasp.sh/docs/guides/deployment/cloud-providers/render) and update `render.yaml` if the recommended commands changed.
 
