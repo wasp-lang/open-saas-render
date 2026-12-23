@@ -47,6 +47,8 @@ Run the migrations to generate the `package-lock.json` and `migrations` dir:
 ```bash
 cd app/
 cp .env.server.example .env.server
+cp .env.client.example .env.client
+wasp install
 wasp db migrate-dev --name "init"
 ```
 
@@ -57,7 +59,7 @@ Start the app:
 ```bash
 # Make sure the database is still running from the previous step.
 cd app/
-wasp start
+wasp dev
 ```
 
 ## Render Blueprint
@@ -65,8 +67,8 @@ wasp start
 Bump the Wasp CLI version in both `render.yaml` build commands:
 
 ```diff
--npm install -g --prefix "$HOME/.local" @wasp.sh/wasp-cli@old
-+npm install -g --prefix "$HOME/.local" @wasp.sh/wasp-cli@new
+-npm install -g --prefix "$HOME/.local" @wasp/cli@old
++npm install -g --prefix "$HOME/.local" @wasp/cli@new
 ```
 
 Check the latest [Render deployment guide](https://wasp.sh/docs/guides/deployment/cloud-providers/render) and update `render.yaml` if the recommended commands changed.
