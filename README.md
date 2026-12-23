@@ -40,7 +40,7 @@ The default `render.yaml` values are:
 2. Render plan: `free`
 3. Render region: `oregon`
 4. Git branch: `main`
-5. Wasp CLI version: `0.24`
+5. Wasp CLI version: `0.27.0`
 
 Change these values in `render.yaml` before deploying if needed.
 
@@ -103,21 +103,28 @@ wasp db migrate-dev
 npm i -g @wasp/cli@latest
 ```
 
-2. Start the database:
+2. Create the env files. The example values are enough to run the app:
 
 ```bash
 cd app
-wasp db start
+cp .env.server.example .env.server
+cp .env.client.example .env.client
 ```
 
-3. In another terminal, start the app:
+3. Install the dependencies and set up the database. This needs [Docker](https://www.docker.com/) to be running:
 
 ```bash
-cd app
+wasp install
+wasp db migrate-dev
+```
+
+4. Start the app. This also starts the database:
+
+```bash
 wasp dev
 ```
 
-4. Configure integrations using the [Open SaaS Docs](https://docs.opensaas.sh), including auth, payments, analytics, email sending, file uploads, and AI-assisted coding.
+5. Configure integrations using the [Open SaaS Docs](https://docs.opensaas.sh), including auth, payments, analytics, email sending, file uploads, and AI-assisted coding.
 
 ## What's Inside?
 
