@@ -6,7 +6,7 @@ services:
     region: oregon
     branch: main
     buildCommand: >-
-      npm install -g --prefix "$HOME/.local" @wasp.sh/wasp-cli@0.26.1 &&
+      npm install -g --prefix "$HOME/.local" @wasp/cli@0.27.0 &&
       export PATH="$HOME/.local/bin:$PATH" &&
       cd app &&
       wasp install &&
@@ -98,7 +98,7 @@ services:
       - key: AWS_S3_REGION
         value: us-east-1
       - key: NODE_VERSION
-        value: "24"
+        value: "26"
       - key: WASP_TELEMETRY_CONTEXT
         value: render-open-saas
 
@@ -107,7 +107,7 @@ services:
     runtime: static
     branch: main
     buildCommand: >-
-      npm install -g --prefix "$HOME/.local" @wasp.sh/wasp-cli@0.26.1 &&
+      npm install -g --prefix "$HOME/.local" @wasp/cli@0.27.0 &&
       export PATH="$HOME/.local/bin:$PATH" &&
       cd app &&
       wasp install &&
@@ -127,7 +127,7 @@ services:
       - key: REACT_APP_GOOGLE_ANALYTICS_ID
         value: G-DUMMY
       - key: NODE_VERSION
-        value: "24"
+        value: "26"
       - key: WASP_TELEMETRY_CONTEXT
         value: render-open-saas
     routes:

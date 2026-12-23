@@ -27,7 +27,7 @@ This repo contains the Open SaaS template folders and a root `render.yaml` Bluep
 3. Install the Wasp CLI locally if you plan to develop the app:
 
 ```bash
-npm i -g @wasp.sh/wasp-cli@latest
+npm i -g @wasp/cli@latest
 ```
 
 Render builds the app from source, so you do not need to run `wasp build` locally before deploying. If you change the data model, run `wasp db migrate-dev` locally and commit the generated files in `app/migrations/` before deploying.
@@ -100,21 +100,21 @@ wasp db migrate-dev
 1. Install the Wasp CLI:
 
 ```bash
-npm i -g @wasp.sh/wasp-cli@latest
+npm i -g @wasp/cli@latest
 ```
 
 2. Start the database:
 
 ```bash
 cd app
-wasp start db
+wasp db start
 ```
 
 3. In another terminal, start the app:
 
 ```bash
 cd app
-wasp start
+wasp dev
 ```
 
 4. Configure integrations using the [Open SaaS Docs](https://docs.opensaas.sh), including auth, payments, analytics, email sending, file uploads, and AI-assisted coding.
